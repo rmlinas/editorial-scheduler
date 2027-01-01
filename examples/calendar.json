@@ -1,0 +1,58 @@
+{
+  "from": "2026-03-02",
+  "to": "2026-03-08",
+  "dailyCap": 2,
+  "closedDays": ["2026-03-05"],
+  "channels": [
+    {
+      "id": "harbor-news",
+      "group": "desk-north",
+      "times": ["09:00", "15:00"]
+    },
+    {
+      "id": "meadow-notes",
+      "group": "desk-north",
+      "times": ["09:45", "10:00"]
+    },
+    {
+      "id": "cedar-letters",
+      "group": "desk-south",
+      "times": ["09:00", "12:00"]
+    }
+  ],
+  "items": [
+    {
+      "id": "harbor-spring-open",
+      "channel": "harbor-news",
+      "status": "ready",
+      "priority": 3
+    },
+    {
+      "id": "meadow-seed-guide",
+      "channel": "meadow-notes",
+      "status": "ready",
+      "priority": 2,
+      "earliest": "2026-03-03",
+      "latest": "2026-03-04",
+      "featured": true
+    },
+    {
+      "id": "cedar-week-letter",
+      "channel": "cedar-letters",
+      "status": "ready",
+      "priority": 1
+    },
+    {
+      "id": "harbor-paused-note",
+      "channel": "harbor-news",
+      "status": "paused",
+      "priority": 1
+    },
+    {
+      "id": "meadow-rejected-draft",
+      "channel": "meadow-notes",
+      "status": "rejected",
+      "priority": 1
+    }
+  ]
+}

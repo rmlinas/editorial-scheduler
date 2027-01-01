@@ -1,0 +1,4 @@
+id,status,channel,date,time,reason
+later-deadline,overflow,harbor-news,,,no_slot
+near-deadline,scheduled,harbor-news,2026-04-06,09:00,
+paused-sidebar,skipped,harbor-news,,,paused

@@ -1,0 +1,23 @@
+{
+  "name": "editorial-scheduler",
+  "version": "0.1.0",
+  "description": "Plan local editorial calendar slots from JSON without publishing posts.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "editorial-scheduler": "./bin/plan.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}

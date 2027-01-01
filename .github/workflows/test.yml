@@ -1,0 +1,46 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22]
+        timezone: [UTC, Europe/Vilnius]
+    env:
+      TZ: ${{ matrix.timezone }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
+      - name: calendar JSON and CSV
+        run: |
+          node bin/plan.mjs examples/calendar.json --format json > /tmp/calendar.json
+          node bin/plan.mjs examples/calendar.json --format csv > /tmp/calendar.csv
+          test -s /tmp/calendar.json
+          test -s /tmp/calendar.csv
+      - name: overflow JSON and CSV
+        run: |
+          set +e
+          node bin/plan.mjs examples/overflow.json --format json > /tmp/overflow.json
+          json_code=$?
+          node bin/plan.mjs examples/overflow.json --format csv > /tmp/overflow.csv
+          csv_code=$?
+          set -e
+          test "$json_code" -eq 1
+          test "$csv_code" -eq 1
+          cmp /tmp/overflow.csv examples/expected.csv
+      - name: timezone-stable calendar output
+        run: |
+          TZ=UTC node bin/plan.mjs examples/calendar.json --format json > /tmp/utc.json
+          TZ=Europe/Vilnius node bin/plan.mjs examples/calendar.json --format json > /tmp/vilnius.json
+          cmp /tmp/utc.json /tmp/vilnius.json
+          TZ=UTC node bin/plan.mjs examples/calendar.json --format csv > /tmp/utc.csv
+          TZ=Europe/Vilnius node bin/plan.mjs examples/calendar.json --format csv > /tmp/vilnius.csv
+          cmp /tmp/utc.csv /tmp/vilnius.csv
